@@ -1,6 +1,5 @@
 import { marked } from 'marked';
-
-export type NewsCategory = 'talk' | 'award' | 'release' | 'media' | 'note';
+import type { NewsCategory } from '$lib/news-category';
 
 export interface NewsItem {
 	slug: string;
@@ -13,6 +12,12 @@ export interface NewsItem {
 	bodyHtml: string;
 	excerpt: string;
 }
+
+// 一覧のページに送る欄。本文は記事のページだけで送る
+export type NewsSummary = Pick<
+	NewsItem,
+	'slug' | 'title' | 'date' | 'category' | 'image' | 'excerpt'
+>;
 
 marked.setOptions({ gfm: true, breaks: false });
 
@@ -110,10 +115,13 @@ export function getAllSlugs(): string[] {
 	return allNews.map((n) => n.slug);
 }
 
-export const CATEGORY_LABEL: Record<NewsCategory, string> = {
-	talk: 'Talk',
-	award: 'Award',
-	release: 'Release',
-	media: 'Media',
-	note: 'Note'
-};
+export function toNewsSummary(item: NewsItem): NewsSummary {
+	return {
+		slug: item.slug,
+		title: item.title,
+		date: item.date,
+		category: item.category,
+		image: item.image,
+		excerpt: item.excerpt
+	};
+}
