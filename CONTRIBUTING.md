@@ -49,6 +49,15 @@ image: /news/iOSDC2026.JPG
 
 経歴、受賞、資格、研究は、`src/lib/components/sections/` の `Experience.svelte`、`Awards.svelte`、`Certifications.svelte`、`Research.svelte` の先頭にある配列に直接書いています。
 
+About には英語版（`/en/about`）があり、日本語のページと同じ部品を使います。訳す欄は `{ ja: '…', en: '…' }` の組で書き、日付や技術名のように言語によらない欄は 1 回だけ書きます。どちらかを書き忘れると `npm run check` が落ちます。
+
+```ts
+title: { ja: 'SPAJAM 九州予選 2025・優秀賞', en: 'Excellence Award, SPAJAM 2025 Kyushu Qualifier' },
+date: '2025.09.25',
+```
+
+英語版のページを増やすときは、`src/routes/en/` にフォルダを足し、`src/lib/site.ts` の `englishPaths` に日本語のページのパスを 1 行足します。hreflang と sitemap.xml は `englishPaths` から決まり、`<html lang>` は URL が `/en/` で始まるかで決まります。
+
 ## ブランチ
 
 `main` から `feat/hero-remove-swarm` のようにブランチを切ります。名前は `type/英語の短い説明` の形で、type は次の節の表から選びます。
