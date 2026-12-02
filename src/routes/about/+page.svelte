@@ -8,10 +8,10 @@
 </script>
 
 <main class="relative min-h-screen pt-28 md:pt-32">
-	<About />
-	<Experience />
-	<Research />
-	<Awards />
-	<Certifications />
+	<About lang="ja" />
+	<Experience lang="ja" />
+	<Research lang="ja" />
+	<Awards lang="ja" />
+	<Certifications lang="ja" />
 	<Footer />
 </main>
