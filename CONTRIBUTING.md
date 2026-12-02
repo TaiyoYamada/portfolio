@@ -39,13 +39,13 @@ title: iOSDC Japan 2026に参加
 date: 2026-09-13
 category: note
 link: ''
-image: /news/iOSDC2026.JPG
+image: iOSDC2026.jpg
 ---
 
 本文（Markdown）
 ```
 
-`category` は `talk`、`award`、`release`、`media`、`note` のどれかです。ほかの値を書くと `note` として扱います。写真は `static/news/` に置き、`image` には `/news/` から始まるパスを書きます。
+`category` は `talk`、`award`、`release`、`media`、`note` のどれかです。ほかの値を書くと `note` として扱います。写真は記事と同じ `src/content/news/` に置き、`image` にファイル名を書きます。拡張子は小文字の `.jpg`、`.jpeg`、`.png`、`.webp` にします（大文字の `.JPG` だとビルドが止まります）。ビルドのときに縮めるので、元の写真を縮めずに置いてかまいません。`image` のファイル名を打ち間違えると、ビルドが止まります。
 
 経歴、受賞、資格、研究は、`src/lib/components/sections/` の `Experience.svelte`、`Awards.svelte`、`Certifications.svelte`、`Research.svelte` の先頭にある配列に直接書いています。
 
