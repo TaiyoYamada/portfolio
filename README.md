@@ -35,10 +35,10 @@
 
 ### インフラ・その他
 
-| 技術                                                  | 用途                         |
-| ----------------------------------------------------- | ---------------------------- |
-| [Vercel](https://vercel.com/)                         | ホスティング                 |
-| [GitHub Actions](https://github.com/features/actions) | CI（lint、型の確認、ビルド） |
+| 技術                                                  | 用途                                                                 |
+| ----------------------------------------------------- | -------------------------------------------------------------------- |
+| [Vercel](https://vercel.com/)                         | ホスティング                                                         |
+| [GitHub Actions](https://github.com/features/actions) | CI（lint、型の確認、ビルド、Playwright と axe のテスト、Lighthouse） |
 
 ## ライセンス
 

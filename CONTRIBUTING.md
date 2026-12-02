@@ -4,7 +4,7 @@
 
 ## 開発環境
 
-CI と同じ Node.js 22 を使います。依存は `package-lock.json` どおりに入れます。
+CI と同じ Node.js 22（22.19 以上）を使います。依存は `package-lock.json` どおりに入れます。
 
 ```sh
 npm ci
@@ -19,15 +19,19 @@ QIITA_API_TOKEN=xxxxxxxx
 
 ## コマンド
 
-| コマンド         | 内容                                         |
-| ---------------- | -------------------------------------------- |
-| `npm run dev`    | 開発サーバーを起動する                       |
-| `npm run lint`   | prettier で書式を、eslint でコードを確かめる |
-| `npm run check`  | svelte-check で型を確かめる                  |
-| `npm run build`  | 本番用にビルドする                           |
-| `npm run format` | prettier で書式をそろえる                    |
+| コマンド             | 内容                                                                                                                                                           |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`        | 開発サーバーを起動する                                                                                                                                         |
+| `npm run lint`       | prettier で書式を、eslint でコードを確かめる                                                                                                                   |
+| `npm run check`      | svelte-check で型を確かめる                                                                                                                                    |
+| `npm run build`      | 本番用にビルドする                                                                                                                                             |
+| `npm run format`     | prettier で書式をそろえる                                                                                                                                      |
+| `npm test`           | ビルドして、Playwright で、sitemap.xml の全ページを PC（1280px）とスマホ（375px）の幅で開き、表示、アクセシビリティ（axe）、同じサイトへのリンク切れを確かめる |
+| `npm run lighthouse` | ビルドして、Lighthouse でトップ、About、News、News の記事 1 本の点数が下限を割っていないかを確かめる                                                           |
 
-PR を出す前に `npm run lint` と `npm run check` を通してください。CI（`.github/workflows/ci.yml`）では、この2つに加えて `npm run build` も回します。
+`npm test` を初めて回す前に、`npx playwright install chromium` でブラウザを入れてください。
+
+PR を出す前に `npm run lint` と `npm run check` を通してください。CI（`.github/workflows/ci.yml`）では、この2つと `npm run build` に加えて、`npm test` と `npm run lighthouse` も回します。落ちたときは、Actions の実行結果の artifact からレポートを見られます。
 
 ## 内容の置き場所
 
@@ -125,7 +129,7 @@ PR は `main` に向けて出し、本文はテンプレートに沿って書き
 
 - 「見てほしいところ」には、差分を読んでも分からないこと（迷った判断、選ばなかった案とその理由）を書きます。変えたファイルの一覧は書きません。
 - 見た目が変わるときは、「画面の変化」に PC とスマホの前と後のスクリーンショットを貼ります。
-- 「確かめたこと」のチェックは、CI が見ないもの（Vercel のプレビュー、スマホの幅、キーボード操作、title や OGP）です。lint、型、ビルドは CI が見るので書きません。
+- 「確かめたこと」のチェックは、CI が見ないもの（Vercel のプレビュー、スマホの幅での見た目、キーボード操作、title や OGP の中身）です。lint、型、ビルド、ページが開けること、横へのはみ出し、axe で見つかるアクセシビリティの違反、同じサイトへのリンク切れ、Lighthouse の点数は CI が見るので書きません。
 - 「確かめていないこと」は、なければ「なし」と書きます。消しません。
 - 「本番への影響と戻し方」には、壊れうるところと、戻すときに revert で済むかを書きます。`main` に入るとすぐ本番に出るためです。
 
@@ -162,5 +166,6 @@ Dependabot の PR は、自動ではマージしません。CI が通ったこ�
 - npm の minor と patch をまとめた PR は、Vercel のプレビューでトップ、About、News、Articles、Contact を開き、表示が崩れていないことを見ます。
 - npm の major の PR は、PR の本文にあるリリースノートで、動きが変わるところを読みます。手元で `npm ci`、`npm run lint`、`npm run check`、`npm run build` を通し、`npm run dev` で画面も見ます。
 - GitHub Actions の PR は、CI が通ったことを見ます。
+- axe や Lighthouse の更新で新しい違反や点数の変化が出たら、サイトを直すか、`tests/site.spec.ts` の除外するルールや `lighthouserc.cjs` の下限を見直します。
 
 入れない更新は、PR に `@dependabot ignore this major version` とコメントします。PR が閉じ、その major の版は出なくなります。
