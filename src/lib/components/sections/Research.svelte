@@ -4,8 +4,10 @@
 	const researches = [
 		{
 			title:
-				'A Propose of Cooperative Co-evolutionary Search Method Using Differential Grouping-Augmented Artificial Bee Colony and Covariance Matrix Adaptation Evolution Strategy',
+				'Exploiting Unknown Separability: A Method Combining an Interaction-Detecting Artificial Bee Colony with CMA-ES',
+			authors: ['山田 大陽', '飯村 伊智郎', '森山 賀文', '中山 茂'],
 			desc: "NCSP'27 で発表予定のため、内容はまだ未公開です。",
+			funding: 'This work was supported by JSPS KAKENHI Grant Number 26K14967.',
 			tech: [
 				'Python',
 				'Black-box Optimization',
@@ -19,6 +21,8 @@
 		},
 		{
 			title: 'ABCアルゴリズムをオプティマイザとするVQEのノイズ環境下におけるロバスト性初期評価',
+			authors: ['山田 大陽', '飯村 伊智郎', '森山 賀文', '中山 茂'],
+			funding: '本研究は JSPS 科研費 23K11220 の助成を受けたものである。',
 			desc: '量子コンピューティングにおける変分量子固有値法（VQE）の精度向上を目的とした研究。人工蜂コロニー（ABC）アルゴリズムを活用した最適化手法により、ノイズ環境下での初期探索のロバスト性を評価・改善するアプローチを提案。',
 			tech: ['Python', 'Qiskit', 'Quantum Computing', 'VQE', 'ABC Algorithm'],
 			kind: 'Talk',
@@ -50,6 +54,10 @@
 						{item.title}
 					</h3>
 
+					<p class="mt-3 text-sm text-neutral-600 md:text-base">
+						{item.authors.join('、')}
+					</p>
+
 					<p class="mt-5 max-w-3xl text-sm leading-[1.8] text-neutral-600 md:text-base">
 						{item.desc}
 					</p>
@@ -62,6 +70,8 @@
 							{/if}
 						{/each}
 					</div>
+
+					<p class="mt-4 text-xs text-neutral-500 md:text-sm">{item.funding}</p>
 
 					{#if item.venue}
 						<div class="mt-8">
