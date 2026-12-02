@@ -3,7 +3,7 @@ title: 令和8年 電気学会全国大会で研究発表
 date: 2026-03-16
 category: talk
 link: ''
-image: /news/IEEJ2026.JPG
+image: IEEJ2026.jpg
 ---
 
 ### はじめて学会発表してきました！

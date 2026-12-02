@@ -55,7 +55,13 @@
 		<!-- Hero image -->
 		{#if item.image}
 			<div class="mt-10 aspect-[3/2] overflow-hidden rounded-xl bg-neutral-100 md:mt-14">
-				<img src={item.image} alt={item.title} class="h-full w-full object-cover" />
+				<enhanced:img
+					src={item.image}
+					sizes="(min-width: 768px) 704px, calc(100vw - 40px)"
+					alt={item.title}
+					fetchpriority="high"
+					class="h-full w-full object-cover"
+				/>
 			</div>
 		{/if}
 

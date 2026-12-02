@@ -3,7 +3,7 @@ title: くまもとQuantum Day に登壇
 date: 2026-03-19
 category: talk
 link: ''
-image: /news/kumamotoquantumday.JPG
+image: kumamotoquantumday.jpg
 ---
 
 「くまもとQuantum Day」に登壇してきました。

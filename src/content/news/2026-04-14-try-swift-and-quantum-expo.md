@@ -3,7 +3,7 @@ title: try! Swift Tokyo 2026 と 量子コンピューティング EXPO に参�
 date: 2026-04-14
 category: note
 link: ''
-image: /news/trySwift202601.JPG
+image: trySwift202601.jpg
 ---
 
 4月11日から15日まで、東京に行ってきました。

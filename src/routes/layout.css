@@ -22,7 +22,7 @@
 
 :root {
 	--foreground-rgb: 10, 10, 10;
-	--font-inter: 'Inter', sans-serif;
+	--font-inter: 'Inter Variable', sans-serif;
 }
 
 @layer base {

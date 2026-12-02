@@ -1,4 +1,5 @@
 import { marked } from 'marked';
+import type { Picture } from '@sveltejs/enhanced-img';
 import type { NewsCategory } from '$lib/news-category';
 
 export interface NewsItem {
@@ -7,7 +8,7 @@ export interface NewsItem {
 	date: string;
 	category: NewsCategory;
 	link?: string;
-	image?: string;
+	image?: Picture;
 	body: string;
 	bodyHtml: string;
 	excerpt: string;
@@ -65,6 +66,13 @@ const modules = import.meta.glob('/src/content/news/*.md', {
 	eager: true
 }) as Record<string, string>;
 
+// 写真は記事と同じフォルダに置き、ビルドのときに縮める。幅はサムネイルと記事の先頭の写真の両方に使う分
+const photos = import.meta.glob('/src/content/news/*.{jpg,jpeg,png,webp}', {
+	query: { enhanced: true, w: '240;480;720;1080;1440' },
+	import: 'default',
+	eager: true
+}) as Record<string, Picture>;
+
 const VALID_CATEGORIES: NewsCategory[] = ['talk', 'award', 'release', 'media', 'note'];
 
 function toNewsItem(path: string, raw: string): NewsItem | null {
@@ -81,13 +89,18 @@ function toNewsItem(path: string, raw: string): NewsItem | null {
 	const bodyHtml = marked.parse(body, { async: false }) as string;
 	const excerpt = stripMarkdown(body).slice(0, 160);
 
+	const image = data.image ? photos[`/src/content/news/${data.image}`] : undefined;
+	// 打ち間違いで写真が黙って消えたまま本番に出ないよう、ビルドを止める
+	if (data.image && !image)
+		throw new Error(`${filename}: 写真 ${data.image} が src/content/news/ にない`);
+
 	return {
 		slug,
 		title: data.title,
 		date: data.date,
 		category,
 		link: data.link || undefined,
-		image: data.image || undefined,
+		image,
 		body,
 		bodyHtml,
 		excerpt

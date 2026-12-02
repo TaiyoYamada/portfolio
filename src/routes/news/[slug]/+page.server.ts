@@ -17,7 +17,8 @@ export const load: PageServerLoad = async ({ params }) => {
 		},
 		title: `${item.title} | News · Taiyo Yamada`,
 		description: item.excerpt,
-		image: item.image
+		// SNS は AVIF を読めないことがあるので、いちばん大きい JPEG を og:image にする
+		image: item.image?.img.src
 	};
 };
 

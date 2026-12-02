@@ -7,10 +7,10 @@ Copyright (c) 2024-2026 山田大陽. All Rights Reserved.
 内容にあたるのは、次の 3 つです。
 
 1. src/content/ 以下のすべてのファイル
-   News の記事です。
+   News の記事とイベントの写真、顔写真、ヘッダのロゴです。
 
 2. static/ 以下のすべての画像
-   顔写真、イベントの写真、OGP 画像、favicon です。
+   OGP 画像と favicon です。
 
 3. src/ 以下のファイルの中に書かれた、山田大陽についての文章とデータ
    自己紹介、経歴、研究、受賞、資格、連絡先、プライバシーポリシーの文面、
@@ -35,9 +35,11 @@ GitHub の利用規約が認めている、リポジトリを見ることと for
 ----
 
 The content of this repository is not covered by the MIT License. All rights
-are reserved. "Content" means (1) all files under src/content/, (2) all images
-under static/, and (3) the text and data about Taiyo Yamada written inside the
-files under src/ (profile, experience, research, awards, certifications,
-contact details, the privacy policy text, page titles and descriptions).
+are reserved. "Content" means (1) all files under src/content/ (News articles
+and event photos, the portrait photo, and the header logo), (2) all images
+under static/ (OGP images and the favicon), and (3) the text and data about
+Taiyo Yamada written inside the files under src/ (profile, experience,
+research, awards, certifications, contact details, the privacy policy text,
+page titles and descriptions).
 Everything else is code and is licensed under the MIT License in the LICENSE
 file.
