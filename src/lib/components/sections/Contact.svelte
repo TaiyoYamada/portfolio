@@ -2,9 +2,10 @@
 	import { Github, Mail, ArrowUpRight, Facebook } from 'lucide-svelte';
 	import QiitaIcon from '$lib/components/icons/QiitaIcon.svelte';
 	import XIcon from '$lib/components/icons/XIcon.svelte';
-	import { env } from '$env/dynamic/public';
 
-	const WEB3FORMS_KEY = env.PUBLIC_WEB3FORMS_KEY ?? '';
+	// Web3Forms の Access Key はブラウザから送るための公開前提の鍵なので、環境変数にせずここに書く。
+	// 環境変数だと、Vercel に入れ忘れてもビルドが通り、フォームだけが黙って止まるため
+	const WEB3FORMS_KEY = '3bcb7c4b-1be7-4fcf-b78b-8271e83319c6';
 
 	const socials = [
 		{ Icon: Github, href: 'https://github.com/TaiyoYamada', label: 'GitHub' },
@@ -31,11 +32,6 @@
 	async function onSubmit(e: Event) {
 		e.preventDefault();
 		if (status === 'submitting') return;
-		if (!WEB3FORMS_KEY) {
-			status = 'error';
-			errorMsg = 'フォームが未設定です (Access Key が必要)。';
-			return;
-		}
 
 		status = 'submitting';
 		errorMsg = '';
