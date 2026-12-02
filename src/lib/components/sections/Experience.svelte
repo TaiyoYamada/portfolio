@@ -67,7 +67,7 @@
 			}
 		},
 		{
-			company: { ja: 'ソーイ株式会社', en: 'Sooi Inc.' },
+			company: { ja: 'ソーイ株式会社', en: 'sewii Inc.' },
 			period: '2025.02 — 2025.12',
 			role: { ja: 'Web / Mobile Engineer (Intern)', en: 'Web / Mobile Engineer (Intern)' },
 			details: [
