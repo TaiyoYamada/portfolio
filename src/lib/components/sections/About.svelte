@@ -58,7 +58,13 @@
 			<!-- Photo -->
 			<div class="order-1 md:order-none">
 				<div class="aspect-[4/5] w-full overflow-hidden rounded-2xl bg-neutral-100">
-					<img src="/me.png" alt="Taiyo Yamada" class="h-full w-full object-cover" />
+					<enhanced:img
+						src="../../../content/me.jpg?w=320;640;960;1280"
+						sizes="(min-width: 768px) 320px, calc(100vw - 40px)"
+						alt="Taiyo Yamada"
+						fetchpriority="high"
+						class="h-full w-full object-cover"
+					/>
 				</div>
 				<p class="mt-3 font-mono text-[11px] text-neutral-400">
 					{caption[lang]}
