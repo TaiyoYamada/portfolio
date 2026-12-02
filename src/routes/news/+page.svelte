@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { ArrowUpRight } from 'lucide-svelte';
-	import { getAllNews, CATEGORY_LABEL, type NewsCategory, type NewsItem } from '$lib/news';
+	import { CATEGORY_LABEL, type NewsCategory } from '$lib/news-category';
 	import Footer from '$lib/components/layout/Footer.svelte';
 
-	const all = getAllNews();
-	const categories = Array.from(new Set(all.map((n) => n.category))) as NewsCategory[];
+	let { data } = $props();
+
+	const all = $derived(data.news);
+	const categories = $derived(Array.from(new Set(all.map((n) => n.category))));
 
 	let filter = $state<NewsCategory | 'all'>('all');
 
-	const filtered = $derived(
-		filter === 'all' ? all : all.filter((n: NewsItem) => n.category === filter)
-	);
+	const filtered = $derived(filter === 'all' ? all : all.filter((n) => n.category === filter));
 
 	const MONTHS = [
 		'Jan',

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowLeft, ArrowUpRight } from 'lucide-svelte';
 	import Footer from '$lib/components/layout/Footer.svelte';
-	import { CATEGORY_LABEL } from '$lib/news';
+	import { CATEGORY_LABEL } from '$lib/news-category';
 
 	let { data } = $props();
 	const item = $derived(data.item);
