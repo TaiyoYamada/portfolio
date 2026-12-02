@@ -1,5 +1,5 @@
 import { getAllSlugs } from '$lib/news';
-import { siteUrl } from '$lib/site';
+import { englishPaths, siteUrl } from '$lib/site';
 import type { RequestHandler } from './$types';
 
 // +server.ts には +layout.server.ts の prerender が効かない
@@ -14,6 +14,7 @@ export const GET: RequestHandler = () => {
 		'/contact',
 		'/news',
 		'/privacy',
+		...englishPaths.map((path) => '/en' + path),
 		...getAllSlugs().map((slug) => `/news/${slug}`)
 	];
 

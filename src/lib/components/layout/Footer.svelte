@@ -2,14 +2,16 @@
 	import { Github, Mail, Facebook } from 'lucide-svelte';
 	import QiitaIcon from '$lib/components/icons/QiitaIcon.svelte';
 	import XIcon from '$lib/components/icons/XIcon.svelte';
+	import { page } from '$app/state';
+	import { langOf } from '$lib/site';
 
-	const navItems = [
+	const navItems = $derived([
 		{ label: 'Home', href: '/' },
 		{ label: 'News', href: '/news' },
-		{ label: 'About', href: '/about' },
+		{ label: 'About', href: langOf(page.url.pathname) === 'en' ? '/en/about' : '/about' },
 		{ label: 'Articles', href: '/articles' },
 		{ label: 'Contact', href: '/contact' }
-	];
+	]);
 
 	const socials = [
 		{ Icon: Github, href: 'https://github.com/TaiyoYamada', label: 'GitHub' },
