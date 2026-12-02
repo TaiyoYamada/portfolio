@@ -111,8 +111,9 @@
 									<div
 										class="h-16 w-16 shrink-0 overflow-hidden rounded-md bg-neutral-100 md:h-20 md:w-20"
 									>
-										<img
+										<enhanced:img
 											src={item.image}
+											sizes="120px"
 											alt=""
 											loading="lazy"
 											class="h-full w-full object-cover"

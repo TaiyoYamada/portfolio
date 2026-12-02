@@ -3,7 +3,7 @@ title: 熊本版未踏的プロジェクト IPPO に採択
 date: 2026-08-23
 category: award
 link: 'https://mitouteki-kumamoto.com/'
-image: /news/boostmeeting.JPG
+image: boostmeeting.jpg
 ---
 
 熊本版未踏的プロジェクト「IPPO」の2026年度採択者に選んでいただきました。
