@@ -1,6 +1,5 @@
 <script lang="ts">
 	import About from '$lib/components/sections/About.svelte';
-	// import Skills from '$lib/components/sections/Skills.svelte';
 	import Experience from '$lib/components/sections/Experience.svelte';
 	import Research from '$lib/components/sections/Research.svelte';
 	import Awards from '$lib/components/sections/Awards.svelte';
@@ -15,7 +14,6 @@
 
 <main class="relative min-h-screen pt-28 md:pt-32">
 	<About />
-	<!-- <Skills /> -->
 	<Experience />
 	<Research />
 	<Awards />
