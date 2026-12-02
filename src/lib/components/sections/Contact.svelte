@@ -170,8 +170,7 @@
 								required
 								rows="6"
 								class="resize-none border-0 border-b border-black/15 bg-transparent px-0 py-2.5 text-base font-medium tracking-tight text-black placeholder:text-neutral-300 focus:border-black focus:outline-none"
-								placeholder="ご用件をどうぞ"
-							></textarea>
+								placeholder="ご用件をどうぞ"></textarea>
 						</div>
 
 						<!-- Honeypot -->

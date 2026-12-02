@@ -89,9 +89,9 @@
 					rel="noopener noreferrer"
 					class="group inline-flex items-center gap-2 text-sm font-medium text-black"
 				>
-					<span class="border-b border-black/30 pb-0.5 transition-colors group-hover:border-black"
-						>関連リンク</span
-					>
+					<span class="border-b border-black/30 pb-0.5 transition-colors group-hover:border-black">
+						関連リンク
+					</span>
 					<ArrowUpRight
 						size={14}
 						class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
