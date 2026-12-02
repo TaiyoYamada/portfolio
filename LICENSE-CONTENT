@@ -1,0 +1,43 @@
+Copyright (c) 2024-2026 山田大陽. All Rights Reserved.
+
+このリポジトリの「内容」は、MIT License（LICENSE）の対象ではありません。
+権利は山田大陽が持ちます。第三者が作ったものは、その権利者が持ちます。
+許可なく、複製、改変、再配布、ほかのサイトや制作物での利用はできません。
+
+内容にあたるのは、次の 3 つです。
+
+1. src/content/ 以下のすべてのファイル
+   News の記事です。
+
+2. static/ 以下のすべての画像
+   顔写真、イベントの写真、OGP 画像、favicon です。
+
+3. src/ 以下のファイルの中に書かれた、山田大陽についての文章とデータ
+   自己紹介、経歴、研究、受賞、資格、連絡先、プライバシーポリシーの文面、
+   ページの title と description です。src/lib/components/ と src/routes/ の
+   .svelte ファイルなどに書いています。
+
+3 のファイルでは、文章とデータだけが内容です。同じファイルのマークアップ、
+スタイル、スクリプトはコードで、MIT License で使えます。コードを使うときは、
+文章、データ、画像を自分のものに置き換えてください。
+
+上の 3 つにあたらないファイルは、すべてコードです。
+
+「山田大陽」「Taiyo Yamada」の名前と顔写真を、本人のものではないサイトで
+使うことはできません。
+
+Qiita と X のアイコン（src/lib/components/icons/）は、それぞれの権利者の
+商標です。
+
+GitHub の利用規約が認めている、リポジトリを見ることと fork することは、
+この制限にかかりません。
+
+----
+
+The content of this repository is not covered by the MIT License. All rights
+are reserved. "Content" means (1) all files under src/content/, (2) all images
+under static/, and (3) the text and data about Taiyo Yamada written inside the
+files under src/ (profile, experience, research, awards, certifications,
+contact details, the privacy policy text, page titles and descriptions).
+Everything else is code and is licensed under the MIT License in the LICENSE
+file.
