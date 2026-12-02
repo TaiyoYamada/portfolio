@@ -1,0 +1,31 @@
+name: 整理・設定の作業
+description: コードの整理、依存や設定の変更、文書の修正など、サイトの見た目と動きを変えない作業
+title: 'chore: '
+labels:
+  - chore
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 種類
+      description: タイトルの頭の type を、選んだ種類に書き換えてください。
+      options:
+        - refactor（見た目と動きを変えずにコードを整理する）
+        - chore（依存、CI、設定を変える）
+        - docs（README や CONTRIBUTING などの文書を直す）
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: なぜ要るか
+      description: 今どこが困っているか
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 何をするか
+      description: 変えるファイルや設定と、変えたあとの形
+    validations:
+      required: true
