@@ -2,13 +2,14 @@
 	import { fly, fade } from 'svelte/transition';
 	import { Menu, X } from 'lucide-svelte';
 	import { page } from '$app/state';
+	import { langOf } from '$lib/site';
 
-	const navItems: { label: string; href: string }[] = [
+	const navItems: { label: string; href: string }[] = $derived([
 		{ label: 'News', href: '/news' },
-		{ label: 'About', href: '/about' },
+		{ label: 'About', href: langOf(page.url.pathname) === 'en' ? '/en/about' : '/about' },
 		{ label: 'Articles', href: '/articles' },
 		{ label: 'Contact', href: '/contact' }
-	];
+	]);
 
 	let isOpen = $state(false);
 
