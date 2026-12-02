@@ -1,12 +1,11 @@
 import { getUser, getTopArticlesByLikes } from '$lib/qiita';
 import type { PageServerLoad } from './$types';
 
-export const load: PageServerLoad = async ({ setHeaders }) => {
-	try {
-		setHeaders({
-			'Cache-Control': 'public, max-age=86400, stale-while-revalidate=43200'
-		});
+export const load: PageServerLoad = async () => {
+	const title = 'Articles | Taiyo Yamada';
+	const description = '山田大陽が Qiita に投稿している技術記事の一覧。';
 
+	try {
 		const userId = 'TaiyoYamada';
 		const limit = 3;
 
@@ -16,6 +15,8 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 		]);
 
 		return {
+			title,
+			description,
 			qiita: {
 				user: userData,
 				topArticles: topArticles
@@ -24,6 +25,8 @@ export const load: PageServerLoad = async ({ setHeaders }) => {
 	} catch (error) {
 		console.error('Error fetching Qiita data:', error);
 		return {
+			title,
+			description,
 			qiita: {
 				user: null,
 				topArticles: []
