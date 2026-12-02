@@ -103,8 +103,9 @@
 				>
 					<span
 						class="border-b border-neutral-300 pb-0.5 transition-colors group-hover:border-black"
-						>View all on Qiita</span
 					>
+						View all on Qiita
+					</span>
 					<ArrowUpRight
 						size={14}
 						class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -60,8 +60,10 @@
 							href="https://web3forms.com"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="underline underline-offset-4 hover:text-black">Web3Forms</a
-						>（運営: ICEPLEX
+							class="underline underline-offset-4 hover:text-black"
+						>
+							Web3Forms
+						</a>（運営: ICEPLEX
 						LLC、米国）を利用しています。フォームから送信された情報は同社のサーバーを経由して運営者に転送されるため、
 						<strong class="font-medium text-black">米国への個人データの越境移転</strong>
 						が発生します。フォームを送信される場合、これに同意いただいたものとみなします。
@@ -101,8 +103,10 @@
 					<p>
 						ご自身の個人情報について開示・訂正・削除をご希望の場合、<a
 							href="/contact"
-							class="underline underline-offset-4 hover:text-black">お問い合わせフォーム</a
-						>よりご連絡ください。本人確認のうえ、合理的な期間内に対応いたします。
+							class="underline underline-offset-4 hover:text-black"
+						>
+							お問い合わせフォーム
+						</a>よりご連絡ください。本人確認のうえ、合理的な期間内に対応いたします。
 					</p>
 				</section>
 
