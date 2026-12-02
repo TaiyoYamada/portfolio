@@ -35,7 +35,12 @@
 			aria-label="Home"
 			class="block h-9 w-9 overflow-hidden rounded-full transition-transform hover:-translate-y-0.5 md:h-10 md:w-10"
 		>
-			<img src="/favicon.jpg" alt="" class="h-full w-full object-cover" />
+			<enhanced:img
+				src="../../../content/logo.jpg?w=40;80;120"
+				sizes="40px"
+				alt=""
+				class="h-full w-full object-cover"
+			/>
 		</a>
 
 		<!-- Right: nav + mobile button -->
