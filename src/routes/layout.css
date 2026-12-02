@@ -16,10 +16,6 @@
 	--font-sans: var(--font-inter), sans-serif;
 	--font-heading: var(--font-inter), sans-serif;
 
-	--shadow-pop: 4px 4px 0px 0px #202020;
-	--shadow-pop-hover: 6px 6px 0px 0px #202020;
-	--shadow-pop-bold: 8px 8px 0px 0px #202020;
-
 	--animate-bounce-slow: bounce 3s infinite;
 	--animate-float: float 6s ease-in-out infinite;
 }

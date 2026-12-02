@@ -117,11 +117,3 @@ export const CATEGORY_LABEL: Record<NewsCategory, string> = {
 	media: 'Media',
 	note: 'Note'
 };
-
-export const CATEGORY_COLOR: Record<NewsCategory, string> = {
-	talk: 'bg-secondary',
-	award: 'bg-primary',
-	release: 'bg-accent',
-	media: 'bg-black text-white',
-	note: 'bg-white'
-};
