@@ -4,11 +4,6 @@
 	const lastUpdated = '2026-04-25';
 </script>
 
-<svelte:head>
-	<title>Privacy Policy | 山田大陽</title>
-	<meta name="description" content="taiyoyamada.dev のプライバシーポリシー。" />
-</svelte:head>
-
 <main class="relative min-h-screen pt-28 md:pt-32">
 	<section class="bg-white py-20 md:py-28">
 		<div class="mx-auto max-w-3xl px-5 md:px-8">

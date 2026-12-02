@@ -4,7 +4,12 @@ declare global {
 	namespace App {
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		// 各ページの load が返し、+layout.svelte が <head> に出す
+		interface PageData {
+			title?: string;
+			description?: string;
+			image?: string;
+		}
 		// interface PageState {}
 		// interface Platform {}
 	}

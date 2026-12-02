@@ -27,14 +27,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>{item.title} | News · Taiyo Yamada</title>
-	<meta name="description" content={item.excerpt} />
-	{#if item.image}
-		<meta property="og:image" content={item.image} />
-	{/if}
-</svelte:head>
-
 <main class="min-h-screen bg-white pt-24 pb-20 md:pt-32">
 	<article class="mx-auto max-w-3xl px-5 md:px-8">
 		<!-- Back -->

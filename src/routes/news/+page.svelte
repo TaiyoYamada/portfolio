@@ -33,11 +33,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>News | Taiyo Yamada</title>
-	<meta name="description" content="山田大陽の活動記録。登壇・受賞・リリース・掲載など。" />
-</svelte:head>
-
 <main class="min-h-screen bg-white pt-28 pb-24 md:pt-36">
 	<div class="mx-auto max-w-5xl px-5 md:px-8">
 		<!-- Header -->
