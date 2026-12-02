@@ -8,35 +8,16 @@ import { env } from '$env/dynamic/private';
  */
 const QIITA_API_BASE = 'https://qiita.com/api/v2';
 
-// TypeScript interfaces for Qiita API responses
-export interface QiitaTag {
-	name: string;
-	versions: string[];
-}
-
+// load の戻り値は HTML に直列化されるので、画面で使う欄だけを持つ
 export interface QiitaArticle {
-	id: string;
 	title: string;
 	url: string;
 	likes_count: number;
-	created_at: string;
-	updated_at: string;
-	tags: QiitaTag[];
-	user: {
-		id: string;
-		name: string;
-		profile_image_url: string;
-	};
+	tags: { name: string }[];
 }
 
 export interface QiitaUser {
-	id: string;
-	name: string;
-	description: string;
 	items_count: number;
-	followers_count: number;
-	followees_count: number;
-	profile_image_url: string;
 }
 
 /**
@@ -61,7 +42,8 @@ export async function getUser(userId: string): Promise<QiitaUser> {
 		throw new Error(`Failed to fetch user: ${response.status} ${response.statusText}`);
 	}
 
-	return response.json();
+	const user: QiitaUser = await response.json();
+	return { items_count: user.items_count };
 }
 
 /**
@@ -98,7 +80,13 @@ export async function getUserArticles(
 			throw new Error(`Failed to fetch articles: ${response.status} ${response.statusText}`);
 		}
 
-		const articles: QiitaArticle[] = await response.json();
+		const items: QiitaArticle[] = await response.json();
+		const articles = items.map((article) => ({
+			title: article.title,
+			url: article.url,
+			likes_count: article.likes_count,
+			tags: article.tags.map((tag) => ({ name: tag.name }))
+		}));
 
 		if (articles.length === 0) {
 			hasMore = false;
