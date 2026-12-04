@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { ArrowUpRight, Heart } from 'lucide-svelte';
-	import type { QiitaUser, QiitaArticle } from '$lib/qiita';
+	import type { QiitaUser, QiitaArticle } from '#lib/qiita.js';
 
 	interface Props {
 		data: {

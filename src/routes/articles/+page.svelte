@@ -1,6 +1,6 @@
 <script lang="ts">
-	import Articles from '$lib/components/sections/Articles.svelte';
-	import Footer from '$lib/components/layout/Footer.svelte';
+	import Articles from '#lib/components/sections/Articles.svelte';
+	import Footer from '#lib/components/layout/Footer.svelte';
 
 	let { data } = $props();
 </script>

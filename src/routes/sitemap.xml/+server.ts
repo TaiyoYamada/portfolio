@@ -1,5 +1,5 @@
-import { getAllSlugs } from '$lib/news';
-import { englishPaths, siteUrl } from '$lib/site';
+import { getAllSlugs } from '#lib/news.js';
+import { englishPaths, siteUrl } from '#lib/site.js';
 import type { RequestHandler } from './$types';
 
 // +server.ts には +layout.server.ts の prerender が効かない

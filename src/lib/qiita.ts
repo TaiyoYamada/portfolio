@@ -1,4 +1,4 @@
-import { env } from '$env/dynamic/private';
+import { QIITA_API_TOKEN } from '$app/env/private';
 
 /**
  * Qiita API v2 Service Layer
@@ -26,7 +26,7 @@ export interface QiitaUser {
  * @returns User information including Articles count
  */
 export async function getUser(userId: string): Promise<QiitaUser> {
-	const token = env.QIITA_API_TOKEN;
+	const token = QIITA_API_TOKEN;
 
 	if (!token) {
 		throw new Error('QIITA_API_TOKEN is not configured in environment variables');
@@ -56,7 +56,7 @@ export async function getUserArticles(
 	userId: string,
 	perPage: number = 100
 ): Promise<QiitaArticle[]> {
-	const token = env.QIITA_API_TOKEN;
+	const token = QIITA_API_TOKEN;
 
 	if (!token) {
 		throw new Error('QIITA_API_TOKEN is not configured in environment variables');

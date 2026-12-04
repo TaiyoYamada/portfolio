@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Github, Mail, ArrowUpRight, Facebook } from 'lucide-svelte';
-	import QiitaIcon from '$lib/components/icons/QiitaIcon.svelte';
-	import XIcon from '$lib/components/icons/XIcon.svelte';
+	import QiitaIcon from '#lib/components/icons/QiitaIcon.svelte';
+	import XIcon from '#lib/components/icons/XIcon.svelte';
 
 	// Web3Forms の Access Key はブラウザから送るための公開前提の鍵なので、環境変数にせずここに書く。
 	// 環境変数だと、Vercel に入れ忘れてもビルドが通り、フォームだけが黙って止まるため
