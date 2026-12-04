@@ -11,10 +11,10 @@ npm ci
 npm run dev
 ```
 
-Articles のページは、ビルドのときに Qiita API から記事を取ってきます。手元で表示するには、`.env` に Qiita のアクセストークンを書きます。トークンがなくてもほかのページは動き、Articles に記事が出ないだけです。
+Articles のページは、ビルドのときに Qiita API から記事を取ってきます。手元で表示するには、`.env.example` を `.env` に写し、`QIITA_API_TOKEN=` の後ろに Qiita のアクセストークンを書きます。トークンがなくてもほかのページは動き、Articles に記事が出ないだけです。
 
 ```sh
-QIITA_API_TOKEN=xxxxxxxx
+cp .env.example .env
 ```
 
 ## コマンド
