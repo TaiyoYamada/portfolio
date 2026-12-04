@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight } from 'lucide-svelte';
-	import { CATEGORY_LABEL } from '$lib/news-category';
-	import type { NewsSummary } from '$lib/news';
+	import { CATEGORY_LABEL } from '#lib/news-category.js';
+	import type { NewsSummary } from '#lib/news.js';
 
 	interface Props {
 		items: NewsSummary[];

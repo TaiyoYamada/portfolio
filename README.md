@@ -42,7 +42,7 @@ News は `src/content/news/` の Markdown で、`src/lib/news.ts` が `import.me
 
 ### ブラウザに送るのは画面で使う欄だけ
 
-トップと `/news` の News の一覧は、`+page.server.ts` の load から渡しています（[#22](https://github.com/TaiyoYamada/portfolio/pull/22)）。`+page.ts` で `$lib/news` を読むと、Markdown の原文と `marked` がブラウザの JS に入るためです。同じ理由で、コンポーネントが使うカテゴリの型と表示名は `src/lib/news-category.ts` に分けました。load の戻り値は HTML に埋め込まれるので、Qiita の応答も `src/lib/qiita.ts` で 4 つの欄（title、url、likes_count、tags の name）に詰め直します。
+トップと `/news` の News の一覧は、`+page.server.ts` の load から渡しています（[#22](https://github.com/TaiyoYamada/portfolio/pull/22)）。`+page.ts` で `#lib/news.js` を読むと、Markdown の原文と `marked` がブラウザの JS に入るためです。同じ理由で、コンポーネントが使うカテゴリの型と表示名は `src/lib/news-category.ts` に分けました。load の戻り値は HTML に埋め込まれるので、Qiita の応答も `src/lib/qiita.ts` で 4 つの欄（title、url、likes_count、tags の name）に詰め直します。
 
 ### title と description はページの load が返す
 
@@ -62,7 +62,7 @@ Inter は `@fontsource-variable/inter` から読み、ビルドで `/_app/immuta
 
 ### Qiita の記事はビルドのときに取る
 
-Articles のページは、ビルドのときに `src/lib/qiita.ts` が Qiita API v2 を呼び、いいねの多い 3 本を HTML に入れます。トークンの `QIITA_API_TOKEN` はサーバー側のコード（`$env/dynamic/private`）でだけ読むので、ブラウザには出ません。API が失敗してもビルドは止めず、記事のない Articles を出します。新しい記事といいねの数は、次のデプロイまで反映されません。
+Articles のページは、ビルドのときに `src/lib/qiita.ts` が Qiita API v2 を呼び、いいねの多い 3 本を HTML に入れます。トークンの `QIITA_API_TOKEN` はサーバー側のコード（`$app/env/private`）でだけ読むので、ブラウザには出ません。API が失敗してもビルドは止めず、記事のない Articles を出します。新しい記事といいねの数は、次のデプロイまで反映されません。
 
 ### お問い合わせは Web3Forms に送る
 

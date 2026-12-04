@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Footer from '$lib/components/layout/Footer.svelte';
+	import Footer from '#lib/components/layout/Footer.svelte';
 
 	const lastUpdated = '2026-04-25';
 </script>

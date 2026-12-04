@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import type { Picture } from '@sveltejs/enhanced-img';
-import type { NewsCategory } from '$lib/news-category';
+import type { NewsCategory } from '#lib/news-category.js';
 
 export interface NewsItem {
 	slug: string;

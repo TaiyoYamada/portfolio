@@ -2,8 +2,8 @@
 	import '@fontsource-variable/inter';
 	import './layout.css';
 	import { page } from '$app/state';
-	import Header from '$lib/components/layout/Header.svelte';
-	import { englishPaths, langOf, siteUrl } from '$lib/site';
+	import Header from '#lib/components/layout/Header.svelte';
+	import { englishPaths, langOf, siteUrl } from '#lib/site.js';
 
 	let { children } = $props();
 

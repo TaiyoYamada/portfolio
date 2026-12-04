@@ -2,7 +2,7 @@
 	import { fly, fade } from 'svelte/transition';
 	import { Menu, X } from 'lucide-svelte';
 	import { page } from '$app/state';
-	import { langOf } from '$lib/site';
+	import { langOf } from '#lib/site.js';
 
 	const navItems: { label: string; href: string }[] = $derived([
 		{ label: 'News', href: '/news' },

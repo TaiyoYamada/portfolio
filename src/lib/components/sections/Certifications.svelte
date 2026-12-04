@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Lang, Localized } from '$lib/site';
+	import type { Lang, Localized } from '#lib/site.js';
 
 	let { lang }: { lang: Lang } = $props();
 

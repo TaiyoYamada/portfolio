@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getNewsBySlug, getAllSlugs } from '$lib/news';
+import { getNewsBySlug, getAllSlugs } from '#lib/news.js';
 import type { PageServerLoad, EntryGenerator } from './$types';
 
 export const load: PageServerLoad = async ({ params }) => {
