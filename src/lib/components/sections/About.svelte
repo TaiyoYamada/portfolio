@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUpRight } from 'lucide-svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import type { Lang, Localized } from '#lib/site.js';
 
 	let { lang }: { lang: Lang } = $props();
