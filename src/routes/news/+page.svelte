@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowUpRight } from 'lucide-svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import { CATEGORY_LABEL, type NewsCategory } from '#lib/news-category.js';
 	import Footer from '#lib/components/layout/Footer.svelte';
 
